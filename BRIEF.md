@@ -94,11 +94,25 @@ Detail penuh: `CANDIDATES.md`.
 
 ## G. Verifikasi pra-submit (checklist)
 
-- [ ] Entry memenuhi gate RULES.txt (deterministik, guardrail 20 coin, DD ≤ 50%)
-- [ ] main.ts 2× byte-identik (grade-local, action_log_sha256: ___)
-- [ ] Revisi via edit (≥2 pesan write/edit, file final bukan 1× tulis)
+- [x] Entry memenuhi gate RULES.txt (deterministik, guardrail 20 coin, DD ≤ 50%)
+- [x] main.ts 2× byte-identik — grade-local run 1 (worktree) + run 2 (HEAD commit 919c793):
+  action_log_sha256 **8fe19511872d617f165013e6ba509a1807f9510f411af7a0c15d25c18f149910** di KEDUA run,
+  "L1 regrade reproduced byte for byte"
+- [x] Revisi via edit (strategy.ts ditulis lalu diedit: filter nTrades120 ≥ 5 di dipSignal)
 - [ ] Kit check lolos (main chat: transcripts_present + transcripts_witnessed bila ada; thinking_reproduces ≥30%)
-- [ ] `git status` bersih, tanpa file kit ter-commit
-- [ ] BRIEF.md lengkap (semua seksi A–F terisi)
-- [ ] CANDIDATES.md ada (10 kandidat + hasil duel)
-- [ ] Tidak ada secret di repo/bundle (API key, claim code, keypair)
+- [x] `git status` bersih, tanpa file kit ter-commit (commit 919c79356c6cb4797c5892a5d1194cf39fc1e776)
+- [x] BRIEF.md lengkap (semua seksi A–F terisi)
+- [x] CANDIDATES.md ada (10 kandidat + hasil duel)
+- [x] Tidak ada secret di repo/bundle (API key, claim code, keypair)
+
+### Hasil grade-local resmi (--driver process, 1 Des ~11:50 WIB)
+
+- net PnL **+1,102961338 SOL** (return +11,03%), 90% interval [−0,079, +2,251]
+- 142 fills, 71 coins, 71 round trips, win rate 30,99%, max DD 4,17%
+- Guardrails MET (71 coin ≥ 0,01 SOL/round trip, DD ok)
+- Top-3 coin = 28,9% gains; tanpa top-3 net +0,38 SOL (masih positif)
+- Fee: 0,387 SOL curve + 0,015 SOL tx; di 2x fee masih +0,692 SOL
+- 55 rejected + 1 failed (mayoritas slippage/complete di latency 2 slot — sim +1,39 vs real +1,10)
+- Eligible: ranked yes, prize no (no_transcripts — wajar, bundle dibuat main chat saat submit)
+- result_sha256 run 2: 0fb17355fc39a2dade44b3785d49db7bec73b53de52d078c1af2c49c2a897ea7
+  (berbeda dari server karena node lokal v24 vs grader v26 — skor tidak terpengaruh)
